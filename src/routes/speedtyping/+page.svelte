@@ -76,8 +76,7 @@
         {/each}
     </div>
     <div>
-        <span>I am also participating in the <a href="https://typegg.io/championship/2026">TypeGG 2026 Championship</a>! I made it past the qualifying round, achieving the 17th seat (out of a possible 24).</span><br>
-        <span>The tournament will be taking place on the 5th of December.</span>
+        <span>On December 5th, I participated in the <a href="https://typegg.io/championship/2026">2026 TypeGG champsionship</a>, where I placed 4th out of the 24 contestants who made it to the qualifying round.</span>
     </div>
 </div>
 
