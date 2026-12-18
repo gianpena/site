@@ -2,6 +2,7 @@
 
     import { onMount } from 'svelte';
     import { fadeIn, fadeOut } from '$lib/utils.svelte';
+    import { setTypeGGUsername, setMonkeytypeUsername } from '$lib/state/typing-usernames.svelte';
 
     let monkeytype_uid: string = "SoJQKReSXhQlSySyomOEOiorGAJ3";
     let typegg_uid: string = "4246w9nru2u5t16";
@@ -20,12 +21,13 @@
             speeds[key] = null;
             throw new Error(`Unable to retrieve Monkeytype ${mode}s data: ${response.status}`);
         }
-        const leaderboard = (await response.json()) as { data: { entries: { uid: string, wpm: number, acc: number, rank: number }[] } };
+        const leaderboard = (await response.json()) as { data: { entries: { uid: string, wpm: number, acc: number, rank: number, name: string }[] } };
         if(!(leaderboard?.data?.entries)) return;
 
         const entry = leaderboard.data.entries.find(e => e.uid === monkeytype_uid);
         if(!entry) return;
-
+        
+        setMonkeytypeUsername(entry.name);
         speeds[key] = { wpm: entry.wpm.toFixed(2), acc: entry.acc.toFixed(2), rank: entry.rank };
     }
 
@@ -35,7 +37,8 @@
             speeds["TypeGG (overall):"] = null;
             throw new Error(`Unable to retrieve TypeGG data: ${response.status}`);
         }
-        const user = (await response.json()) as { globalRank: number, stats: { nWpm: number } };
+        const user = (await response.json()) as { username: string, globalRank: number, stats: { nWpm: number } };
+        setTypeGGUsername(user.username);
         if(!user) return;
 
         speeds["TypeGG (overall):"] = { wpm: user.stats.nWpm.toFixed(2), rank: user.globalRank };
